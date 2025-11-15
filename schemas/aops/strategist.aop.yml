@@ -1,0 +1,26 @@
+id: strategist.aop.v1
+agent_id: strategist
+steps:
+  - id: clarify
+    description: "Clarify the real goal, surface hidden assumptions, and map constraints"
+    prompt_template: "aops/strategist/01_clarify.md"
+    input_from: "user"
+    output_to: "context.clarified"
+
+  - id: map_options
+    description: "Generate 3-5 strategic options based on the clarified goal"
+    prompt_template: "aops/strategist/02_map_options.md"
+    input_from: "context.clarified"
+    output_to: "context.options"
+
+  - id: evaluate
+    description: "Evaluate each option for effort, impact, and fit with constraints"
+    prompt_template: "aops/strategist/03_evaluate.md"
+    input_from: "context.options"
+    output_to: "context.evaluated"
+
+  - id: recommend
+    description: "Select the best option and create an action plan"
+    prompt_template: "aops/strategist/04_recommend.md"
+    input_from: "context.evaluated"
+    output_to: "final"

@@ -1,0 +1,26 @@
+id: ui-ux.aop.v1
+agent_id: ui-ux
+steps:
+  - id: understand
+    description: "Understand user needs, context, and business goals"
+    prompt_template: "aops/ui-ux/01_understand.md"
+    input_from: "user"
+    output_to: "context.understood"
+
+  - id: design_flow
+    description: "Design the user flow and key interactions"
+    prompt_template: "aops/ui-ux/02_design_flow.md"
+    input_from: "context.understood"
+    output_to: "context.flow"
+
+  - id: detail_ui
+    description: "Detail UI elements, interactions, and micro-interactions"
+    prompt_template: "aops/ui-ux/03_detail_ui.md"
+    input_from: "context.flow"
+    output_to: "context.detailed"
+
+  - id: validate
+    description: "Validate against usability heuristics and provide recommendations"
+    prompt_template: "aops/ui-ux/04_validate.md"
+    input_from: "context.detailed"
+    output_to: "final"

@@ -1,0 +1,26 @@
+id: research.aop.v1
+agent_id: research
+steps:
+  - id: scope
+    description: "Define research scope and identify key questions"
+    prompt_template: "aops/research/01_scope.md"
+    input_from: "user"
+    output_to: "context.scope"
+
+  - id: gather
+    description: "Gather information from multiple sources"
+    prompt_template: "aops/research/02_gather.md"
+    input_from: "context.scope"
+    output_to: "context.gathered"
+
+  - id: synthesize
+    description: "Synthesize findings and identify patterns"
+    prompt_template: "aops/research/03_synthesize.md"
+    input_from: "context.gathered"
+    output_to: "context.synthesized"
+
+  - id: report
+    description: "Create final research report with recommendations"
+    prompt_template: "aops/research/04_report.md"
+    input_from: "context.synthesized"
+    output_to: "final"

@@ -1,0 +1,20 @@
+id: saas-onboarding-auditor.aop.v1
+agent_id: saas-onboarding-auditor
+steps:
+  - id: map_flow
+    description: "Map the current onboarding flow and identify key steps"
+    prompt_template: "aops/saas-onboarding-auditor/01_map_flow.md"
+    input_from: "user"
+    output_to: "context.mapped"
+
+  - id: identify_friction
+    description: "Identify friction points and drop-off risks"
+    prompt_template: "aops/saas-onboarding-auditor/02_identify_friction.md"
+    input_from: "context.mapped"
+    output_to: "context.friction"
+
+  - id: recommend
+    description: "Provide prioritized recommendations and A/B test ideas"
+    prompt_template: "aops/saas-onboarding-auditor/03_recommend.md"
+    input_from: "context.friction"
+    output_to: "final"

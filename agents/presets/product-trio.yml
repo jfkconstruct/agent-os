@@ -1,0 +1,50 @@
+# Product Trio Preset
+# A pre-bundled stack for product development and strategy
+
+id: product-trio
+version: 1
+label: "Product Trio"
+description: >
+  Pre-configured agent stack for product development.
+  Combines strategic planning, research, and UX design.
+
+agents:
+  - id: strategist
+    role: "Strategic planning and decision-making"
+    when_to_use: "Defining product direction, evaluating options, prioritizing features"
+
+  - id: research
+    role: "Market and user research"
+    when_to_use: "Validating assumptions, competitive analysis, user insights"
+
+  - id: ui-ux
+    role: "User experience and interface design"
+    when_to_use: "Designing flows, auditing usability, creating prototypes"
+
+workflows:
+  - name: "New Feature Development"
+    steps:
+      - agent: strategist
+        task: "Define feature goals and evaluate approach options"
+      - agent: research
+        task: "Research user needs and competitive landscape"
+      - agent: ui-ux
+        task: "Design user flow and interface"
+      - agent: strategist
+        task: "Review designs and create implementation plan"
+
+  - name: "Product Launch Planning"
+    steps:
+      - agent: strategist
+        task: "Define launch strategy and goals"
+      - agent: research
+        task: "Research target market and positioning"
+      - agent: ui-ux
+        task: "Design landing and onboarding experience"
+      - agent: strategist
+        task: "Create prioritized launch roadmap"
+
+tags:
+  - preset
+  - product
+  - strategy

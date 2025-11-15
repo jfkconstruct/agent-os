@@ -1,0 +1,42 @@
+{
+  "name": "agent-os",
+  "version": "0.1.0",
+  "description": "Terraform for AI agents - declarative, validated, and portable agent specifications",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "lint": "eslint . --ext .ts",
+    "validate": "ts-node scripts/validate.ts",
+    "generate:json-schemas": "ts-node scripts/generateJsonSchemas.ts",
+    "generate:docs": "ts-node scripts/generateDocs.ts",
+    "build-agent": "ts-node scripts/buildAgent.ts"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "llm",
+    "gpt",
+    "claude",
+    "declarative",
+    "schema"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "jest": "^29.7.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.2"
+  },
+  "dependencies": {
+    "glob": "^10.3.10",
+    "js-yaml": "^4.1.0",
+    "zod": "^3.22.4",
+    "zod-to-json-schema": "^3.22.0"
+  }
+}
